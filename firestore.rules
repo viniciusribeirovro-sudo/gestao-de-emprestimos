@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // App de um único usuário: só quem fez login lê e grava. Cadastro aberto está desligado no app;
+    // crie o usuário no console (Authentication > Users) e deixe "Ativar criação de contas" desligado se existir essa opção.
+    function ok() { return request.auth != null && request.auth.token.email.matches('.*@emprestimos[.]app'); }
+    match /clientes/{id}   { allow read: if ok(); allow create, update: if ok() && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 80; allow delete: if ok(); }
+    match /contratos/{id}  { allow read: if ok(); allow create, update: if ok() && request.resource.data.principal is number && request.resource.data.principal > 0 && request.resource.data.tipo in ['parcelado','saldo','fiado']; allow delete: if ok(); }
+    match /pagamentos/{id} { allow read: if ok(); allow create, update: if ok() && request.resource.data.val is number && request.resource.data.val > 0; allow delete: if ok(); }
+    match /config/{id}     { allow read, write: if ok(); }
+    match /{other=**}      { allow read, write: if false; }
+  }
+}
