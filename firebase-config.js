@@ -1,2 +1,2 @@
 /* Cole aqui as chaves do SEU projeto Firebase (Configurações do projeto > Seus apps > Web). */
-export const firebaseConfig={apiKey:"COLE_AQUI",authDomain:"COLE_AQUI",projectId:"COLE_AQUI",storageBucket:"COLE_AQUI",messagingSenderId:"COLE_AQUI",appId:"COLE_AQUI"};
+export const firebaseConfig={apiKey:"AIzaSyCI2UJ8MJg5Eb4cLXBJEpK4cEqeqh_ZRvM",authDomain:"mineral-liberty-445614-s2.firebaseapp.com",projectId:"mineral-liberty-445614-s2",storageBucket:"mineral-liberty-445614-s2.firebasestorage.app",messagingSenderId:"207940530695",appId:"1:207940530695:web:2917d99883e30a6744b0a2"};
